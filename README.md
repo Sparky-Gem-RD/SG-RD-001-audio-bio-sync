@@ -4,8 +4,7 @@
 [![License: CC0-1.0](https://img.shields.io/badge/Spec%20License-CC0%201.0-lightgrey.svg)](LICENSE-CC0)
 [![License: MIT](https://img.shields.io/badge/Code%20License-MIT-blue.svg)](LICENSE-MIT)
 [![Release](https://img.shields.io/badge/Release-v1.0.0-brightgreen.svg)]()
-<!-- Replace with minted Zenodo DOI badge after creating GitHub release -->
-<!-- [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX) -->
+[![DOI](https://doi.org/10.5281/zenodo.25415366)
 
 An open-source, device-agnostic physiological signal-processing protocol that replaces noisy passive wearable tracking with a repeatable **Active Calibration Event**.
 
