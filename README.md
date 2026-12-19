@@ -4,7 +4,8 @@
 [![License: CC0-1.0](https://img.shields.io/badge/Spec%20License-CC0%201.0-lightgrey.svg)](LICENSE-CC0)
 [![License: MIT](https://img.shields.io/badge/Code%20License-MIT-blue.svg)](LICENSE-MIT)
 [![Release](https://img.shields.io/badge/Release-v1.0.0-brightgreen.svg)]()
-[![DOI](https://doi.org/10.5281/zenodo.25415366)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25415367.svg)](https://doi.org/10.5281/zenodo.25415367)
+
 
 An open-source, device-agnostic physiological signal-processing protocol that replaces noisy passive wearable tracking with a repeatable **Active Calibration Event**.
 
@@ -18,7 +19,7 @@ By presenting the exact same timestamp-locked auditory anchor stimulus (constant
 
 ```mermaid
 flowchart LR
-    A[Standardized Audio Anchor<br/>Rest | Build | Drop | Recovery] --> B[Biometric Capture<br/>PPG / ECG / GSR / Resp]
+    A["Standardized Audio Anchor<br/>Rest • Build • Drop • Recovery"] --> B["Biometric Capture<br/>PPG / ECG / GSR / Resp"]
     B --> C[Phase Feature Extractor<br/>RMSSD + Norm HR + k_rec + Coherence]
     C -- Year 0 --> D[(Golden Baseline<br/>SHA-256 Sealed)]
     C -- Interval Re-Test --> E[Habituation & Confounder Gate]
@@ -33,7 +34,7 @@ flowchart LR
 
 | File | Description |
 | :--- | :--- |
-| `SPECIFICATION.md` | Full enabling technical spec, signal-processing math (RMSSD, exponential recovery $k_{	ext{rec}}$, habituation curve $H(n)$), and 6 patent-proofing variants. |
+| `SPECIFICATION.md` | Full enabling technical spec, signal-processing math (RMSSD, exponential recovery `k_rec`, habituation curve `H(n)`), and 6 patent-proofing variants. |
 | `TDCOMMONS_DISCLOSURE.md` | Clean, copy-paste-ready defensive publication formatted for Technical Disclosure Commons (TDCommons). |
 | `schemas/calibration_profile.schema.json` | JSON Schema (Draft 2020-12) for portable, device-agnostic Golden Baseline calibration profiles. |
 | `src/audio_bio_sync.py` | Zero-dependency Python 3 reference engine implementing feature extraction, Golden Baseline aggregation, habituation compensation, confounder quarantining, and multi-year simulation. |
