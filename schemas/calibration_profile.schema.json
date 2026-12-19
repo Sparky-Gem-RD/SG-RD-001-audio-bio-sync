@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sparky-gem-rd.org/schemas/sg-rd-001/calibration_profile.v1.schema.json",
+  "title": "Audio-Bio Sync (Active Calibration Protocol) Profile Schema",
+  "description": "Device-agnostic schema for SG-RD-001 longitudinal physiological baselining and anomaly detection via standardized auditory stimuli.",
+  "type": "object",
+  "required": [
+    "profile_id",
+    "schema_version",
+    "created_at_utc",
+    "anchor_stimulus",
+    "golden_baseline",
+    "habituation_model",
+    "alert_thresholds",
+    "profile_checksum"
+  ],
+  "properties": {
+    "profile_id": {
+      "type": "string",
+      "description": "Unique identifier for the longitudinal calibration profile."
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "created_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "profile_checksum": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$",
+      "description": "SHA-256 integrity hash over the canonical Golden Baseline parameters."
+    },
+    "anchor_stimulus": {
+      "type": "object",
+      "required": [
+        "stimulus_id",
+        "modality",
+        "duration_sec",
+        "sample_rate_hz",
+        "phases"
+      ],
+      "properties": {
+        "stimulus_id": {
+          "type": "string",
+          "description": "Deterministic identifier or audio content hash of the Anchor Track."
+        },
+        "title": {
+          "type": "string"
+        },
+        "modality": {
+          "type": "string",
+          "enum": [
+            "musical_anchor",
+            "psychoacoustic_ramp",
+            "haptic_sequence",
+            "visual_sequence",
+            "multimodal"
+          ]
+        },
+        "duration_sec": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "bpm_profile": {
+          "type": "string",
+          "description": "Tempo profile (e.g., constant_126bpm, ramp_80_to_140bpm)."
+        },
+        "playback_spl_db": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Target calibrated listening loudness in dB SPL."
+        },
+        "sample_rate_hz": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 1.0
+        },
+        "isomorphic_pool_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Optional pool of structurally matched anchor stimuli to prevent neural habituation."
+        },
+        "phases": {
+          "type": "object",
+          "required": [
+            "rest",
+            "buildup",
+            "drop_peak",
+            "recovery"
+          ],
+          "properties": {
+            "rest": {
+              "$ref": "#/$defs/time_window"
+            },
+            "buildup": {
+              "$ref": "#/$defs/time_window"
+            },
+            "drop_peak": {
+              "$ref": "#/$defs/time_window"
+            },
+            "recovery": {
+              "$ref": "#/$defs/time_window"
+            }
+          }
+        }
+      }
+    },
+    "golden_baseline": {
+      "type": "object",
+      "required": [
+        "calibration_sessions_count",
+        "mean_hr_waveform_bpm",
+        "std_hr_waveform_bpm",
+        "buildup_hrv_rmssd_ms",
+        "drop_hrv_rmssd_ms",
+        "drop_gsr_delta_us",
+        "recovery_rate_k",
+        "coherence_score"
+      ],
+      "properties": {
+        "calibration_sessions_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "rest_hr_bpm": {
+          "type": "number"
+        },
+        "mean_hr_waveform_bpm": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4
+        },
+        "std_hr_waveform_bpm": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4
+        },
+        "buildup_hrv_rmssd_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "drop_hrv_rmssd_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "drop_gsr_delta_us": {
+          "type": "number"
+        },
+        "recovery_rate_k": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Exponential HR recovery decay constant (1/sec)."
+        },
+        "coherence_score": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      }
+    },
+    "habituation_model": {
+      "type": "object",
+      "required": [
+        "asymptote_floor",
+        "decay_beta",
+        "exposure_count"
+      ],
+      "properties": {
+        "asymptote_floor": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 1.0,
+          "default": 0.85
+        },
+        "decay_beta": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 0.08
+        },
+        "exposure_count": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        }
+      }
+    },
+    "alert_thresholds": {
+      "type": "object",
+      "required": [
+        "green_max_pct",
+        "yellow_min_pct",
+        "red_min_pct"
+      ],
+      "properties": {
+        "green_max_pct": {
+          "type": "number",
+          "default": 5.0
+        },
+        "yellow_min_pct": {
+          "type": "number",
+          "default": 15.0
+        },
+        "red_min_pct": {
+          "type": "number",
+          "default": 30.0
+        },
+        "consecutive_sessions_required": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 2
+        }
+      }
+    }
+  },
+  "$defs": {
+    "time_window": {
+      "type": "object",
+      "required": [
+        "start_sec",
+        "end_sec"
+      ],
+      "properties": {
+        "start_sec": {
+          "type": "number",
+          "minimum": 0
+        },
+        "end_sec": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    }
+  }
+}

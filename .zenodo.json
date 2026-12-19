@@ -1,0 +1,24 @@
+{
+  "title": "SG-RD-001: Longitudinal Physiological Monitoring and Anomaly Detection via Standardized Auditory Stimuli (Audio-Bio Sync / Active Calibration Protocol)",
+  "upload_type": "software",
+  "description": "Open-source specification, JSON schema, zero-dependency Python reference implementation, and defensive prior-art publication for Longitudinal Physiological Monitoring and Anomaly Detection via Standardized Auditory Stimuli (The Active Calibration Protocol / Audio-Bio Sync). Replaces noisy passive wearable tracking with repeatable, phase-segmented auditory stress-test events to isolate multi-year autonomic and cardiovascular drift against a personal Golden Baseline, complete with RMSSD HRV extraction, exponential recovery modeling, habituation compensation, confounder gating, and GREEN/YELLOW/RED longitudinal biomarker alerts.",
+  "creators": [
+    {
+      "name": "Sparky & Gem",
+      "affiliation": "Sparky & Gem R&D"
+    }
+  ],
+  "keywords": [
+    "Longitudinal Physiological Monitoring",
+    "Digital Biomarkers",
+    "Autonomic Nervous System",
+    "Heart Rate Variability",
+    "Standardized Auditory Stimulus",
+    "Active Calibration Protocol",
+    "Defensive Publication",
+    "Prior Art"
+  ],
+  "license": "cc-zero",
+  "access_right": "open",
+  "version": "1.0.0"
+}
